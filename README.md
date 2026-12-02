@@ -1,93 +1,55 @@
 # Nancy Grace Roman Telescope Data Workshop
 
-To run all the workshop notebooks on your own computer, please be sure your machine is configured with the packages in
-the
-[installation check file](https://github.com/spacetelescope/roman-data-workshop/blob/main/00_install/). These packages
-are the ones we use to verify that the notebooks are working as expected.
+> [!NOTE]
+> If you have any problems with any of these steps, please check if your problem has
+> already been reported as [an issue](https://github.com/spacetelescope/roman-data-workshop/issues/).
+> If not, please [create a new issue](https://github.com/spacetelescope/roman-data-workshop/issues/new?assignees=&labels=workshop-question&template=question-from-workshop-participant.md&title=%5BQuestion%5D+Summarize+your+question+here).
 
-These instructions describe setup using `git` and `Miniconda`. It is not strictly necessary to use either of these.
+## 1. Install `conda`, if not already installed
 
-> If you have any problems with any of these steps, please check if your problem has already been reported
-> as [an issue](https://github.com/spacetelescope/roman-data-workshop/issues/). If not, please
-> [create a new issue](https://github.com/spacetelescope/roman-data-workshop/issues/new?assignees=&labels=workshop-question&template=question-from-workshop-participant.md&title=%5BQuestion%5D+Summarize+your+question+here)
-> to ask your question.
+A Conda distribution provides the `conda` command, which lets you create, manage, and switch to (`activate`) environments.
+This means you can have multiple installations of Python on your computer, including packages installed at specific versions, and easily switch between them.
 
-## 0. (Only for Windows) Install WSL
+> [!NOTE]
+> **FOR WINDOWS USERS ONLY**
+> If you are using Windows, we now recommend using the Windows Subsystem for Linux (WSL) instead of native Windows tools.
+> WSL is an optional Windows feature that results in fewer install headaches and lets you seamlessly use Linux software on Windows.
+>
+> To install WSL on your machine, follow [Microsoft’s installation instructions](https://docs.microsoft.com/en-us/windows/wsl/install):
+>
+> ```shell
+> wsl --install
+> ```
+>
+> You'll probably also want [Windows Terminal](https://docs.microsoft.com/en-us/windows/terminal/install)
+> for a terminal experience similar to macOS or Linux.
 
-> *If you are using Windows, we now recommend using the Windows Subsystem for Linux (WSL) instead of using native
-Windows tools. WSL is now fully supported by Microsoft and tends to result in fewer install headaches, and lets you use
-tools that were developed for Linux seamlessly in windows. While you still may be able to use the Windows-native
-installation of Miniconda, these instructions focus on the WSL approach for the above reasons.*
-
-To install WSL, you should follow the instructions provided by Microsoft:
-
-https://docs.microsoft.com/en-us/windows/wsl/install
-
-While you may choose an alternative Linux distribution from the default Ubuntu, the instructions below have been tested
-on Ubuntu, so unless you have a specific reason, we suggest you stick with the default. Once you reach the point in the
-instructions with a working Linux terminal prompt, you can proceed to step 1 of these instructions.
-
-> **Optional** While you can run a WSL terminal with the command prompt built into Windows, it's rather bare-bones and
-> you
-> may not have the best experience. For WSL on Windows you'll probably want
-> to [install Windows Terminal](https://docs.microsoft.com/en-us/windows/terminal/install) to have a terminal experience
-> closer to what you'd see on Mac or Linux.
-
-## 1. Install Miniconda (if needed)
-
-> *Miniconda is a free minimal installer for `conda`. It is a small, bootstrap version of Anaconda that includes
-only `conda`, Python, the packages they depend on, and a small number of other useful packages like `pip`, `zlib` etc.
-If you have already installed Miniconda or Anaconda, you can skip to the next step.*
-
-In a terminal window, check if Miniconda is already installed:
+In a terminal window, check if you already have `conda` installed:
 
 ```shell
 conda info
 ```
 
-If Miniconda is not already installed, follow these instructions for your operating system:
+If you already have `conda` installed, skip to the next step.
 
-https://conda.io/projects/conda/en/latest/user-guide/install/index.html
+Otherwise, [install Miniforge](https://conda-forge.org/download/) to get `conda`:
 
-> Please be sure to install a **64-bit version** of Miniconda to ensure that all packages work correctly.
+https://conda-forge.org/download/
 
-> (On native Windows, you might also
-> need [additional compilers](https://github.com/conda/conda-build/wiki/Windows-Compilers), although this should not be
-> necessary in WSL).
+> [!TIP]
+> Miniforge comes preconfigured to use the `conda-forge` channel and also includes `mamba`,
+> a drop-in replacement for `conda` with much faster performance.
+> To use `mamba`, simply replace `conda` with `mamba` in the commands shown here.
 
-## 2. Open the conda command prompt
+## 2. Initialize `conda`, if not already initialized
 
-> *Miniconda includes an environment manager called `conda`. An environment manager allows you to have multiple
-installations of Python, including packages and versions, installed on your computer. You can create, export, list,
-remove, and update environments that have different versions of Python and / or packages installed in them. For this
-workshop, we will configure an environment using the `conda` command line utility.*
-
-Open a terminal window and verify that conda is working:
-
-```shell
-conda info
-```
-
-If you are having trouble, check your shell in a terminal window:
-
-```shell
-echo $SHELL
-```
-
-then run the initialization, if needed, in that same terminal window:
+Run `conda init` to be able to `activate` and `deactivate` environments (you only need to do this once after installing `conda`):
 
 ```shell
 conda init $SHELL
 ```
 
-On Windows, open the `Anaconda Prompt` terminal app.
-
-> *(An alternative to using conda is [mamba](https://github.com/mamba-org/mamba) which is a reimplementation of the
-conda package manager in C++.)*
-
-> Note: you will need `conda` version `4.6` or later. You can update your `conda` installation with `conda update conda`
-
-## 3. Install Git (if needed)
+## 3. Install `git`, if not already installed
 
 At the prompt, check whether Git is already installed:
 
@@ -101,128 +63,80 @@ If the output shows a Git version, skip to the next step. Otherwise, install Git
 conda install git
 ```
 
-## 5. Clone this repository, or download and extract a ZIP file, from GitHub
+## 4. Clone this repository from GitHub
 
-If using `git`, clone the workshop repository using
-[git](https://help.github.com/articles/set-up-git/):
+Run the following command to retrieve this repository from GitHub:
 
 ```shell
 git clone https://github.com/spacetelescope/roman-data-workshop.git
 ```
 
-If you elect not to use `git`, you can download the ZIP file by opening the green `Code` button at
-https://github.com/spacetelescope/roman-data-workshop and selecting `Download ZIP`.
+> [!TIP]
+> Alternatively, you may download this repository as a ZIP file from the following URL:
+> https://github.com/spacetelescope/roman-data-workshop/archive/refs/heads/main.zip
 
-## 6. Create a `conda` environment for the workshop
+## 5. Create a new `conda` environment for the workshop
 
-> *Miniconda includes an environment manager called conda. Environments allow you to have multiple sets of Python
-packages installed at the same time, making reproducibility and upgrades easier. You can create, export, list, remove,
-and update environments that have different versions of Python and/or packages installed in them.*
-
-[Create a conda environment for this workshop using a yml file](https://conda.io/docs/user-guide/tasks/manage-environments.html#creating-an-environment-from-an-environment-yml-file)
-. The python version and all needed packages are listed in
-[`environment.yml`](https://github.com/spacetelescope/roman-data-workshop/blob/main/00_install/environment.yml).
-
-Open a terminal window using the appropriate one for your operating system.
-
-Now navigate to this directory in the terminal:
+In a terminal, navigate to the new `roman-data-workshop` directory:
 
 ```shell
 cd roman-data-workshop
 ```
 
-And finally, on any platform, to install and activate the `roman-data-workshop-env` environment, type:
+> [!WARNING]
+> If you already have an old `roman-data-workshop-env` environment, we recommend you delete it now and create a fresh environment:
+>
+> ```shell
+> conda env remove -n roman-data-workshop-env
+> ```
+>
+> Alternatively you may try updating the packages in your old environment by following the instructions in [`UPDATING.md`](./UPDATING.md)
+
+Create a new Conda environment from the definition file, then switch to it with `conda activate`
 
 ```shell
 conda env create --file 00_install/environment.yml
 conda activate roman-data-workshop-env
 ```
 
-The name of the new conda environment created above should now be displayed next to the terminal
-prompt: `(roman-data-workshop-env)`
-
-## 7. Check Installation
-
-In the terminal you used in the preceding step, run the `verify_install.py` script to check the Python environment and
-some required dependencies:
-
+Your terminal prompt should now show the name of the activated environment (something like the following):
 ```shell
-python 00_install/verify_install.py
+(roman-data-workshop-env)>
 ```
 
-If the script reports that some versions do not match for a specific package (for example `numpy`), check first whether
-the package was installed using `conda` or `pip` by using `conda list <package>`:
+## 6. Download Workshop Data
 
-```shell
-conda list numpy
-```
-
-If the package was installed with `pip`, the `Build` and `Channel` columns will include `pypi`:
-
-```
-# packages in environment at /opt/miniconda3/envs/test:
-#
-# Name                    Version                   Build  Channel
-numpy                     1.22.4                   pypi_0    pypi
-```
-
-and then you can upgrade with `pip install --upgrade <package>`:
-
-```shell
-pip install --upgrade numpy
-```
-
-> If you need a pre-release version from PyPI, add `--pre` to the `pip install` command.
-
-Otherwise, if the package is installed with `conda`, it will show something similar to the following:
-
-```
-# packages in environment at /opt/miniconda3/envs/test:
-#
-# Name                    Version                   Build  Channel
-numpy                     1.22.3          py310hdcd3fac_0
-numpy-base                1.22.3          py310hfd2de13_0
-```
-
-and you can update with `conda update <package>`:
-
-```shell
-conda update numpy
-```
-
-## 8. Download Data
-
-Making sure to activate the `conda` environment (`conda activate roman-data-workshop-env`), run the following to
-download the data files used by these notebooks:
+Run the following to download the data files used by these notebooks:
 
 ```shell
 python data/download.py
 ```
 
-## 9. Starting Jupyter Notebook
+## 7. Start Jupyter Notebook Server on your computer to run notebooks in your web browser
 
-Making sure your terminal is in the `roman-data-workshop` directory (you can use `pwd` to check), you can then start the
-Jupyter server on your local computer, with which you can view the Jupyter notebooks:
+Start the Jupyter server on your local computer, with which you can view the Jupyter notebooks
+(this must be done from within the `roman-data-workshop` directory):
 
 ```shell
 jupyter notebook
 ```
 
-If successful, your browser will open a new page / tab pointing to `localhost`, showing a listing of the current
+Your browser will open a new page / tab at `localhost`, showing a listing of the current
 directory (including subdirectories).
 
-Click into one of the notebook directories, double-click on a notebook, and wait for it to launch. In the top right
-corner, if you see a blue `Kernel Ready` message appear and disappear, then all is well.
+Click into one of the notebook directories, double-click on a notebook, and wait for it to launch.
+In the top right corner, if you see a blue `Kernel Ready` message appear, then all is well.
 
-If you see a red `Kernel Error` in the top right corner, click on it and scroll down to see the error message. If it
-says `FileNotFoundError`, shut down the notebook server on your terminal and run this command:
-
-```shell
-python -m ipykernel install --user
-```
-
-Now, try running `jupyter notebook` again as above, and the `Kernel Error`
-should be fixed. You can try running the first cell (usually an `import`) to check.
+> [!NOTE]
+> If you see a red `Kernel Error` in the top right corner, click on it and scroll down to see the error message.
+> If it says `FileNotFoundError`, shut down the notebook server from your terminal (`Ctrl-C`) and then run this command:
+>
+> ```shell
+> python -m ipykernel install --user
+> ```
+>
+> Then, try running `jupyter notebook` again as above, and the `Kernel Error` should be fixed.
+> You can try running the first cell (usually an `import`) to check.
 
 ## Additional Resources
 

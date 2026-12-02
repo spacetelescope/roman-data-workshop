@@ -65,7 +65,7 @@ def check_package(
                 minimum_version = Version(str(minimum_version))
             if installed_version < minimum_version:
                 print(
-                    f'"{package_name}" is installed ({installed_version}) but out of date ({minimum_version} required)',
+                    f'"{package_name}" is installed ({installed_version}) but out of date ({minimum_version} required). Update your installed version with `conda update` or `pip install --upgrade` depending on how it was installed (see README.md)',
                     file=sys.stderr,
                 )
                 return False
