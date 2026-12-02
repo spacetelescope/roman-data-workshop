@@ -25,11 +25,11 @@ git reset --hard origin/main
 
 ## 2. Double-check your Conda environment
 
-Assuming you properly installed your `roman-data-workshop-env` conda environment, you should be able to:
+Assuming you properly installed your `roman-data-workshop-env` conda environment, you should be able to:  
 
-a. activate that conda environment, and
-b. go to the original installation directory, and then
-c. check to see if your environment still meets the requirements.
+  - Activate that conda environment.
+  - Go to the original installation directory.
+  - Check to see if your environment still meets the requirements.
 
 Let's do that now. Start by activating the `conda` environment:
 
